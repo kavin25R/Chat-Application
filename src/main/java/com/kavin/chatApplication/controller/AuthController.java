@@ -1,5 +1,7 @@
 package com.kavin.chatApplication.controller;
 
+import com.kavin.chatApplication.dto.LoginRequestDto;
+import com.kavin.chatApplication.dto.LoginResponseDto;
 import com.kavin.chatApplication.dto.RegisterRequestDto;
 import com.kavin.chatApplication.dto.RegisterResponceDto;
 import com.kavin.chatApplication.service.AuthService;
@@ -22,5 +24,9 @@ public class AuthController {
     public ResponseEntity<RegisterResponceDto> register(@Valid @RequestBody RegisterRequestDto request){
         RegisterResponceDto response=authService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto request) {
+        return ResponseEntity.ok(authService.login(request));
     }
 }

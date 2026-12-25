@@ -1,5 +1,6 @@
 package com.kavin.chatApplication.entity;
 
+import com.kavin.chatApplication.enums.AccountStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,8 +28,9 @@ public class Users {
     private String phone;
     @Column(name="password_hash", nullable = false)
     private String passwordHash;
+    @Enumerated(EnumType.STRING)
     @Column(name ="account_status", nullable = false)
-    private String accountStatus="Active";
+    private AccountStatus accountStatus=AccountStatus.ACTIVE;
     @Column(name="created_at", nullable = false)
     private Instant createdAt;
     @Column(name="updated_at",nullable = false)
