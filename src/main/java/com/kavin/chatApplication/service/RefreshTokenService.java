@@ -196,4 +196,43 @@ public class RefreshTokenService {
                 RefreshTokenStatus.REVOKED
         );
     }
+    @Transactional
+    public void revoke(String rawToken) {
+
+        if (rawToken == null || rawToken.isBlank()) {
+            return;
+        }
+
+        byte[] tokenHash = hashService.hash(rawToken);
+
+        // Find the session reference without a lock.
+        RefreshToken reference = tokenRepository
+                .findByTokenHash(tokenHash)
+                .orElse(null);
+
+        if (reference == null) {
+            return;
+        }
+
+        // Always lock the session before locking its token.
+        UserSession session = sessionRepository
+                .findByIdForUpdate(reference.getSessionId())
+                .orElse(null);
+
+        if (session == null || session.getRevokedAt() != null) {
+            return;
+        }
+
+        RefreshToken token = tokenRepository
+                .findByTokenHashForUpdate(tokenHash)
+                .orElse(null);
+
+        if (token == null
+                || !token.getSessionId().equals(session.getSessionId())) {
+            return;
+        }
+
+        // Logout revokes the entire device session.
+        revokeSession(session);
+    }
 }

@@ -34,6 +34,8 @@ public class UserSession {
     private Instant expiresAt;
     @Column(name = "revoked_at")
     private Instant revokedAt;
+    @Column(name = "ip_address")
+    private String ipAddress;
 
     @PrePersist
     public void onCreate() {
